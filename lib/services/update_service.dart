@@ -10,6 +10,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:plezy/utils/app_logger.dart';
+import 'package:plezy/utils/app_version.dart';
 import 'package:plezy/utils/media_server_http_client.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'base_shared_preferences_service.dart';
@@ -202,14 +203,17 @@ class UpdateService {
     }
 
     try {
-      final packageInfo = await PackageInfo.fromPlatform();
-      final currentVersion = packageInfo.version;
+      // Without the running version there is nothing to compare a release to.
+      final currentVersion = (await AppVersion.current()).version;
+      if (currentVersion == null) throw StateError('App version unknown');
 
       if (respectCooldown) {
         await _updateLastCheckTime();
       }
 
       if (_useXgimiUpdater) {
+        // The XGIMI updater compares build numbers too, which AppVersion omits.
+        final packageInfo = await PackageInfo.fromPlatform();
         return await _performXgimiUpdateCheck(packageInfo: packageInfo, client: client ?? httpClient);
       }
 

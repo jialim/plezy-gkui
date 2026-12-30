@@ -40,11 +40,14 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final Translations$app$zh app = Translations$app$zh.internal(_root);
+	@override late final Translations$appIcon$zh appIcon = Translations$appIcon$zh.internal(_root);
 	@override late final Translations$auth$zh auth = Translations$auth$zh.internal(_root);
 	@override late final Translations$common$zh common = Translations$common$zh.internal(_root);
 	@override late final Translations$screens$zh screens = Translations$screens$zh.internal(_root);
 	@override late final Translations$update$zh update = Translations$update$zh.internal(_root);
+	@override late final Translations$supporter$zh supporter = Translations$supporter$zh.internal(_root);
 	@override late final Translations$settings$zh settings = Translations$settings$zh.internal(_root);
+	@override late final Translations$themeEditor$zh themeEditor = Translations$themeEditor$zh.internal(_root);
 	@override late final Translations$search$zh search = Translations$search$zh.internal(_root);
 	@override late final Translations$hotkeys$zh hotkeys = Translations$hotkeys$zh.internal(_root);
 	@override late final Translations$fileInfo$zh fileInfo = Translations$fileInfo$zh.internal(_root);
@@ -100,6 +103,24 @@ class Translations$app$zh extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: appIcon
+class Translations$appIcon$zh extends Translations$appIcon$en {
+	Translations$appIcon$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '应用图标';
+	@override String get defaultIcon => '默认';
+	@override String get current => '当前图标';
+	@override String get locked => '包含在主题与图标包中';
+	@override String get lockedHint => '备用图标包含在主题与图标包中。';
+	@override String get changeFailed => '无法更改应用图标';
+	@override String get launcherHint => '离开 Plezy 后，新图标将显示在主屏幕上。';
+	@override String get tvLauncherHint => '离开 Plezy 后将显示新横幅。在电视重启之前，Android TV 可能仍会显示旧横幅。';
+	@override late final Translations$appIcon$names$zh names = Translations$appIcon$names$zh.internal(_root);
 }
 
 // Path: auth
@@ -227,6 +248,33 @@ class Translations$update$zh extends Translations$update$en {
 	@override String get checkFailed => '无法检查更新';
 }
 
+// Path: supporter
+class Translations$supporter$zh extends Translations$supporter$en {
+	Translations$supporter$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '主题与图标包';
+	@override String get intro => '可选的一次性购买，提供以下外观类附加内容：';
+	@override String get presetThemes => '预设主题';
+	@override String get presetThemesDescription => '余烬、冰川、森林、梅子和纸张';
+	@override String get customTheme => '自定义主题';
+	@override String get customThemeDescription => '自行挑选每种颜色';
+	@override String get appIcons => '应用图标';
+	@override String get appIconsDescription => '选择备用 Plezy 图标';
+	@override String buy({required Object price}) => '以 ${price} 购买';
+	@override String get loadingPrice => '正在加载价格…';
+	@override String get restore => '恢复购买';
+	@override String get pending => '你的购买正在等待付款或批准。商店完成处理后，附加内容将立即解锁。';
+	@override String get thankYouTitle => '感谢你的购买';
+	@override String get thankYouBody => '主题与图标包已解锁。';
+	@override String get tileSubtitle => '一次性购买即可解锁主题和应用图标';
+	@override String get tileSubtitleThemesOnly => '一次性购买即可解锁主题';
+	@override String get tileUnlocked => '已解锁 — 感谢你的购买';
+	@override late final Translations$supporter$errors$zh errors = Translations$supporter$errors$zh.internal(_root);
+}
+
 // Path: settings
 class Translations$settings$zh extends Translations$settings$en {
 	Translations$settings$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -250,13 +298,18 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get showHeroSectionDescription => '在主屏幕上显示精选内容轮播区';
 	@override String get secondsLabel => '秒';
 	@override String get minutesLabel => '分钟';
-	@override String get secondsShort => 's';
-	@override String get minutesShort => 'm';
+	@override String get secondsShort => '秒';
+	@override String get minutesShort => '分钟';
 	@override String durationHint({required Object min, required Object max}) => '输入时长（${min}–${max}）';
 	@override String get systemTheme => '系统';
 	@override String get lightTheme => '浅色';
 	@override String get darkTheme => '深色';
 	@override String get oledTheme => 'OLED';
+	@override String get emberTheme => '余烬';
+	@override String get glacierTheme => '冰川';
+	@override String get forestTheme => '森林';
+	@override String get plumTheme => '梅子';
+	@override String get paperTheme => '纸张';
 	@override String get libraryDensity => '媒体库密度';
 	@override String get displayScale => '界面缩放';
 	@override String get projectorUiSize => '投影仪界面大小';
@@ -361,6 +414,7 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get videoPlayerNavigation => '视频播放器导航';
 	@override String get videoPlayerNavigationDescription => '使用方向键导航视频播放器控件';
 	@override String get watchTogetherRelay => '一起看中继服务器';
+	@override String get watchTogetherRelayDescription => '除非自行设置，否则使用公共 Open Watch Party 中继服务器';
 	@override String get watchTogetherRelayHint => 'https://my-relay.example.com';
 	@override String get watchTogetherRelayInvalid => '请输入有效的 HTTP 或 HTTPS 中继服务器基础 URL。';
 	@override String get crashReporting => '崩溃报告';
@@ -386,7 +440,7 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get importSettingsInvalidFile => '此文件不是有效的 Plezy 设置导出';
 	@override String get importSettingsNoUser => '导入设置前请先登录';
 	@override String get shortcutsReset => '快捷键已重置为默认值';
-	@override String get resetShortcutsConfirm => '这会用默认设置替换你自定义的快捷键。是否继续？';
+	@override String get resetShortcutsConfirm => '这将用默认快捷键替换你的自定义快捷键。继续吗？';
 	@override String get about => '关于';
 	@override String get aboutDescription => '应用程序信息和许可证';
 	@override String get updates => '更新';
@@ -471,15 +525,16 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get audioPassthrough => '音频直通';
 	@override String get audioPassthroughDescription => '将 Dolby/DTS 音频不经重新编码直接发送到功放或电视，保留环绕声。如果没有声音，请关闭。';
 	@override String get audioPassthroughDescriptionApple => '对 Dolby Digital Plus（含 Atmos）使用 Apple 原生 Dolby 解码器。DTS 和 TrueHD 仍以多声道 PCM 播放。如果没有声音，请关闭。';
+	@override String get audioPassthroughDescriptionAppleSpatial => '对 Dolby Digital Plus（含 Atmos）使用 Apple 原生 Dolby 解码器。在 iOS、iPadOS 和 tvOS 26 或更高版本上，TrueHD Atmos 和 DTS:X 以空间音频播放。其他 DTS 和 TrueHD 音轨以多声道 PCM 播放。如果没有声音，请关闭。';
 	@override String get audioPassthroughOverriddenByNormalization => '响度标准化开启时停用';
 	@override String get audioChannelLimit => '音频声道';
-	@override String get audioChannelLimitDescription => '为无法播放全部声道的扬声器、耳机或 HDMI 设备混音解码后的音频';
+	@override String get audioChannelLimitDescription => '为无法播放所有声道的扬声器、耳机或 HDMI 设备下混解码后的音频';
 	@override String get audioChannelLimitOriginal => '原始';
 	@override String get audioChannelLimitOriginalDescription => '播放音轨中的所有声道';
 	@override String get audioChannelLimitSurround51 => '最多 5.1';
-	@override String get audioChannelLimitSurround51Description => '为只接受 5.1 PCM 的电视和功放把 7.1 混音为 5.1。不影响直通。';
+	@override String get audioChannelLimitSurround51Description => '为仅支持 5.1 PCM 的电视和功放将 7.1 下混为 5.1。不影响直通。';
 	@override String get audioChannelLimitStereo => '立体声';
-	@override String get audioChannelLimitStereoDescription => '为立体声扬声器或耳机混音为双声道。会关闭直通。';
+	@override String get audioChannelLimitStereoDescription => '下混为双声道，适用于立体声扬声器或耳机。将关闭直通。';
 	@override String get downmixCenterBoost => '中置声道增强';
 	@override String downmixCenterBoostValue({required Object db}) => '${db} dB';
 	@override String get downmixCenterBoostLabel => '增强（dB）';
@@ -508,6 +563,12 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get hdrSdrConversionPlayerDescription => '由播放器转换。色彩一致，但在低端电视盒上 4K 可能卡顿';
 	@override String get deinterlace => '去隔行';
 	@override String get deinterlaceDescription => '消除隔行扫描视频中的梳状伪影（仅 mpv 播放器）';
+	@override String get deinterlaceOff => '关闭';
+	@override String get deinterlaceOffDescription => '按解码原样显示隔行扫描视频';
+	@override String get deinterlaceVideo => '视频';
+	@override String get deinterlaceVideoDescription => '将每一场转换为完整的一帧。适用于为电视拍摄的视频，如体育、新闻和音乐会';
+	@override String get deinterlaceFilm => '电影';
+	@override String get deinterlaceFilmDescription => '还原经胶转磁（telecine）处理为 29.97 fps 的电影和动画的原始帧，常见于 NTSC DVD。为电视拍摄的视频会出现卡顿。直播电视使用“视频”模式';
 	@override String get requireProfileSelectionOnOpen => '打开应用时选择用户资料';
 	@override String get requireProfileSelectionOnOpenDescription => '每次打开应用时都显示用户资料选择界面';
 	@override String get forceTvMode => '强制 TV 模式';
@@ -557,12 +618,49 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get scopePlaybackSpeed => '播放速度';
 	@override String get scopeShaderPreset => '着色器预设';
 	@override String get scopeAspectRatio => '宽高比';
+	@override String get scopeZoom => '缩放';
 	@override String get scopeSyncOffsets => '音频和字幕同步';
 	@override String get playerScopeOff => '不保存';
 	@override String get playerScopeGlobal => '所有位置';
 	@override String get playerScopeLibrary => '按媒体库';
 	@override String get playerScopeTitle => '按剧集或电影';
 	@override String get exportDialogTitle => '导出 Plezy 设置';
+}
+
+// Path: themeEditor
+class Translations$themeEditor$zh extends Translations$themeEditor$en {
+	Translations$themeEditor$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get builtIn => '内置';
+	@override String get presets => '预设';
+	@override String get custom => '自定义';
+	@override String get customEmpty => '尚未创建';
+	@override String get editCustom => '编辑自定义主题';
+	@override String get editCustomDescription => '自行选择每种颜色';
+	@override String get locked => '通过主题与图标包解锁';
+	@override String get savedLocked => '已保存 — 通过主题与图标包解锁';
+	@override String get title => '自定义主题';
+	@override String get startFrom => '从现有主题开始';
+	@override String get startFromDescription => '从其他主题复制所有颜色';
+	@override String get colors => '颜色';
+	@override String get preview => '预览';
+	@override late final Translations$themeEditor$slots$zh slots = Translations$themeEditor$slots$zh.internal(_root);
+	@override String get opacity => '不透明度';
+	@override String get hexHint => '#RRGGBB 或 #AARRGGBB';
+	@override String get fromOtherThemes => '来自其他主题';
+	@override String swatchLabel({required Object theme, required Object color}) => '${theme} · ${color}';
+	@override late final Translations$themeEditor$contrast$zh contrast = Translations$themeEditor$contrast$zh.internal(_root);
+	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}：${ratio}:1，低于建议的 ${minimum}:1';
+	@override String get discardTitle => '放弃更改？';
+	@override String get discardMessage => '未保存的颜色更改将会丢失。';
+	@override String get discard => '放弃';
+	@override String previewCardTitle({required Object number}) => '第${number}集';
+	@override String previewCardSubtitle({required Object minutes}) => '剩余 ${minutes} 分钟';
+	@override String get previewSwitch => '自动播放';
+	@override String get previewMutedText => '次要文字看起来是这样的';
 }
 
 // Path: search
@@ -902,13 +1000,13 @@ class Translations$videoControls$zh extends Translations$videoControls$en {
 	@override String get rotationLockButton => '旋转锁定';
 	@override String get lockScreen => '锁定屏幕';
 	@override String get screenLockButton => '屏幕锁定';
-	@override String get longPressToUnlock => '长按解锁';
 	@override String get timelineSlider => '视频时间轴';
 	@override String get volumeSlider => '音量滑块';
 	@override String endsAt({required Object time}) => '结束时间：${time}';
 	@override String get pipActive => '正在以画中画模式播放';
 	@override String get pipFailed => '画中画启动失败';
 	@override String get screenshotSaved => '截图已保存';
+	@override String get screenshotFailed => '无法截图';
 	@override String zoomPercent({required Object percent}) => '缩放 ${percent}%';
 	@override String volumePercent({required Object percent}) => '音量 ${percent}%';
 	@override late final Translations$videoControls$pipErrors$zh pipErrors = Translations$videoControls$pipErrors$zh.internal(_root);
@@ -923,6 +1021,7 @@ class Translations$videoControls$zh extends Translations$videoControls$en {
 	@override String get subtitleDownloaded => '字幕已下载';
 	@override String get subtitleDownloadedNotApplied => '字幕已下载，但无法选择';
 	@override String get subtitleDownloadFailed => '字幕下载失败';
+	@override String get subtitleDownloadTimedOut => '字幕未及时出现，下载可能已失败';
 	@override String get searchLanguages => '搜索语言…';
 	@override String get skipIntro => '跳过片头';
 	@override String get skipCredits => '跳过片尾';
@@ -1103,7 +1202,7 @@ class Translations$profiles$zh extends Translations$profiles$en {
 	@override String get signOutPlexTitle => '退出 Plex 登录？';
 	@override String signOutPlexMessage({required Object displayName}) => '要移除 ${displayName} 和所有 Plex Home 用户吗？可随时重新登录。';
 	@override String get signOutPlexDeleteDownloads => '同时删除下载内容';
-	@override String get signOutPlexDeleteDownloadsDescription => '否则它们会保留在此设备上，重新登录此帐户后会恢复。';
+	@override String get signOutPlexDeleteDownloadsDescription => '否则下载内容将保留在此设备上，并在你重新登录此账户时恢复。';
 	@override String get signedOutPlex => '已退出 Plex 登录。';
 	@override String get signOutFailed => '退出登录失败。';
 	@override String get sectionTitle => '用户资料';
@@ -1256,6 +1355,7 @@ class Translations$discover$zh extends Translations$discover$en {
 	@override String titleCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 个标题',
 	);
+	@override late final Translations$discover$person$zh person = Translations$discover$person$zh.internal(_root);
 }
 
 // Path: errors
@@ -1712,24 +1812,112 @@ class Translations$watchTogether$zh extends Translations$watchTogether$en {
 	// Translations
 	@override String get title => '一起看';
 	@override String get description => '与朋友和家人同步观看内容';
+	@override String get createRoom => '创建房间';
+	@override String get creatingRoom => '正在创建房间…';
+	@override String get joinRoom => '加入房间';
+	@override String get joiningRoom => '正在加入房间…';
+	@override String get connecting => '正在连接…';
+	@override String get relayPublic => '房间使用公共 Open Watch Party 中继服务器。';
+	@override String relayCustom({required Object url}) => '房间使用你位于 ${url} 的中继服务器。';
 	@override String get recentRooms => '最近的房间';
+	@override String get roomActions => '房间操作';
 	@override String get renameRoom => '重命名房间';
 	@override String get removeRoom => '移除';
+	@override String get enterRoomCode => '输入主持人提供的 6 位代码。';
+	@override String get roomCode => '房间代码';
+	@override String get paste => '粘贴';
+	@override String get noCodeInClipboard => '剪贴板中没有房间代码';
+	@override String get copyCode => '复制代码';
+	@override String get codeCopied => '房间代码已复制';
+	@override String get shareInvite => '分享邀请';
+	@override String get inviteCopied => '邀请已复制。请将其粘贴到消息中。';
+	@override String inviteMessage({required Object code}) => '加入我在 Plezy 中的“一起看”房间：打开“一起看”，选择“加入房间”，然后输入 ${code}。';
 	@override String get openSessionControls => '打开“一起看”会话控制';
+	@override String get reconnecting => '正在重新连接…';
+	@override String get reconnectingDescription => '连接已中断。你将自动重新加入房间。';
+	@override String get connected => '已连接';
+	@override String get disconnected => '已断开连接';
 	@override String get youAreHost => '你是主持人';
+	@override String hostedBy({required Object name}) => '由 ${name} 主持';
 	@override String get hostControlsPlayback => '主持人控制播放';
 	@override String get anyoneCanControl => '任何人都可以控制播放';
+	@override String get roomLocked => '房间已锁定';
+	@override String get nowPlaying => '正在播放';
+	@override String get nothingPlaying => '未在播放';
+	@override String get nothingPlayingHost => '从任意媒体库播放内容，即可与房间成员分享。';
+	@override String get nothingPlayingGuest => '主持人播放内容后，将在此处打开。';
+	@override String get notShareable => '此视频没有匹配的影视目录条目，因此只有能访问同一服务器的人才能播放。';
+	@override String get searching => '正在你的媒体库中查找此视频…';
+	@override String get yourCopy => '你的副本';
+	@override String get sharingYourCopy => '你正在分享你的副本';
+	@override String playingOtherLength({required Object difference}) => '正在播放你的副本（${difference}）';
+	@override String get mismatchTitle => '你的副本时长不同';
+	@override String mismatchDescription({required Object difference}) => '你最接近的副本比房间的视频${difference}。它可能是其他剪辑版或版本。';
+	@override String get playAnyway => '仍要播放';
+	@override String get chooseAnotherCopy => '选择其他副本';
+	@override String get dontPlay => '不播放';
+	@override String get unavailableTitle => '你没有此视频';
+	@override String get unavailableDescription => 'Plezy 在你的媒体库中找不到它。请自行选择副本或重新搜索。';
+	@override String get chooseCopy => '选择副本';
+	@override String get searchAgain => '重新搜索';
+	@override String get noCandidates => '在你的媒体库中未找到副本。';
+	@override String get choiceFailed => '无法为房间播放此副本';
+	@override String lengthLonger({required Object duration}) => '长 ${duration}';
+	@override String lengthShorter({required Object duration}) => '短 ${duration}';
+	@override String get lengthSame => '时长相同';
+	@override String get lengthUnknown => '时长未知';
 	@override String get joinCurrentPlayback => '加入当前播放';
 	@override String get joinCurrentPlaybackDescription => '加入主持人当前正在观看的内容';
+	@override String get stopMedia => '为所有人停止视频';
+	@override String get syncOffset => '同步偏移';
+	@override String get syncOffsetDescription => '如果你的视频比房间快或慢，可在此调整。';
+	@override String offsetHint({required Object difference}) => '你的副本比房间的视频${difference}。';
+	@override String applyDifference({required Object offset}) => '使用 ${offset}';
+	@override String get offsetMinusSecond => '-1 秒';
+	@override String get offsetMinusTenth => '-100 毫秒';
+	@override String get offsetPlusTenth => '+100 毫秒';
+	@override String get offsetPlusSecond => '+1 秒';
 	@override String get participants => '参与者';
+	@override String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 位参与者',
+	);
 	@override String get hostBadge => '主持人';
+	@override String nameYou({required Object name}) => '${name}（你）';
+	@override String get playerIdle => '空闲';
+	@override String get playerLoading => '加载中';
+	@override String get playerReady => '就绪';
+	@override String get playerBuffering => '缓冲中';
+	@override String get matchSearching => '搜索中';
+	@override String get matchMatched => '有此视频';
+	@override String get matchMismatched => '时长不同';
+	@override String get matchUnavailable => '没有此视频';
+	@override String participantOffset({required Object offset}) => '偏移 ${offset}';
 	@override String get makeHost => '设为主持人';
 	@override String get makeHostQuestion => '移交主持人？';
 	@override String makeHostConfirm({required Object name}) => '${name} 将控制播放并主导所有人的会话。';
 	@override String get transfer => '移交';
+	@override String get removeParticipant => '移出房间';
+	@override String removeParticipantQuestion({required Object name}) => '移除 ${name}？';
+	@override String removeParticipantConfirm({required Object name}) => '${name} 将离开房间。除非你锁定房间，否则对方仍可使用代码重新加入。';
+	@override String get remove => '移除';
+	@override String get roomSettings => '房间设置';
+	@override String get letEveryoneControl => '允许所有人控制播放';
+	@override String get lockRoom => '锁定房间';
+	@override String get lockRoomDescription => '新成员无法加入';
+	@override String get leaveRoom => '离开房间';
+	@override String get leaveRoomQuestion => '离开房间？';
+	@override String get leaveRoomConfirm => '你可以使用房间代码重新加入。';
 	@override String get leave => '离开';
+	@override String get endRoom => '结束房间';
+	@override String get endRoomQuestion => '结束房间？';
+	@override String get endRoomConfirm => '这将为所有人结束此房间。';
 	@override String get end => '结束';
+	@override String get playBlockedTitle => '播放未开始';
+	@override String get playBlockedDescription => '按下播放，开始与房间成员一起观看。';
 	@override late final Translations$watchTogether$notices$zh notices = Translations$watchTogether$notices$zh.internal(_root);
+	@override late final Translations$watchTogether$ended$zh ended = Translations$watchTogether$ended$zh.internal(_root);
+	@override late final Translations$watchTogether$errors$zh errors = Translations$watchTogether$errors$zh.internal(_root);
+	@override String untitledEpisode({required Object number}) => '第${number}集';
 }
 
 // Path: downloads
@@ -1758,6 +1946,9 @@ class Translations$downloads$zh extends Translations$downloads$en {
 	@override String episodesQueued({required Object count}) => '${count} 集已加入下载队列';
 	@override String get downloadDeleted => '下载已删除';
 	@override String deleteConfirm({required Object title}) => '要从此设备删除“${title}”吗？';
+	@override String get deleteCollectionDownloads => '删除下载';
+	@override String deleteCollectionDownloadsConfirm({required Object title}) => '要从此设备删除“${title}”中的所有下载吗？';
+	@override String get collectionDownloadsDeleted => '下载已删除';
 	@override String get cancelledDownloadTitle => '已取消的下载';
 	@override String get cancelledDownloadMessage => '此下载已取消。你想怎么做？';
 	@override String get allEpisodesAlreadyDownloaded => '所有剧集均已下载';
@@ -1775,6 +1966,8 @@ class Translations$downloads$zh extends Translations$downloads$en {
 	@override String get noDownloadsTree => '暂无下载';
 	@override String get pauseAll => '全部暂停';
 	@override String get resumeAll => '全部继续';
+	@override String get retryAll => '全部重试';
+	@override String get retryFailed => '重试失败的下载';
 	@override String get deleteAll => '全部删除';
 	@override String get selectVersion => '选择版本';
 	@override String get allEpisodes => '所有剧集';
@@ -1930,6 +2123,13 @@ class Translations$performanceOverlay$zh extends Translations$performanceOverlay
 	@override String get rotation => '旋转';
 	@override String get dvSource => 'DV 来源';
 	@override String get dvPath => 'DV 路径';
+	@override String get dvRouteDecoder => 'Dolby Vision 解码器';
+	@override String get dvRouteDecoderP81 => 'Dolby Vision 解码器（P7→8.1）';
+	@override String get dvRouteBaseLayer => '基础层';
+	@override String get dvRouteBaseLayerHdr10 => 'HDR10 基础层';
+	@override String get dvRouteBaseLayerHlg => 'HLG 基础层';
+	@override String get dvRouteBaseLayerSdr => 'SDR 基础层';
+	@override String get dvRouteReshaped => 'RPU 重塑（gpu-next）';
 	@override String get p7Conversion => 'P7 转换';
 	@override String get sampleRate => '采样率';
 	@override String get pixelFormat => '像素格式';
@@ -2203,6 +2403,7 @@ class Translations$services$zh extends Translations$services$en {
 	@override String disconnectConfirmBody({required Object service}) => 'Plezy 将停止更新 ${service}。可随时重新连接。';
 	@override String connectFailed({required Object service}) => '无法连接到 ${service}。请重试。';
 	@override late final Translations$services$names$zh names = Translations$services$names$zh.internal(_root);
+	@override late final Translations$services$simklReconnect$zh simklReconnect = Translations$services$simklReconnect$zh.internal(_root);
 	@override late final Translations$services$deviceCode$zh deviceCode = Translations$services$deviceCode$zh.internal(_root);
 	@override late final Translations$services$oauthProxy$zh oauthProxy = Translations$services$oauthProxy$zh.internal(_root);
 	@override late final Translations$services$pendingAuth$zh pendingAuth = Translations$services$pendingAuth$zh.internal(_root);
@@ -2265,6 +2466,38 @@ class Translations$addServer$zh extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '服务器重定向到了不受支持的 URL。请直接输入最终的 ${product} URL。';
 }
 
+// Path: appIcon.names
+class Translations$appIcon$names$zh extends Translations$appIcon$names$en {
+	Translations$appIcon$names$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get midnight => '午夜';
+	@override String get ember => '余烬';
+	@override String get paper => '纸张';
+	@override String get oled => 'OLED';
+	@override String get line => '线条';
+	@override String get ocean => '海洋';
+	@override String get ultraviolet => '紫外';
+	@override String get matcha => '抹茶';
+	@override String get sunset => '日落';
+	@override String get gold => '金色';
+	@override String get titanium => '钛金';
+	@override String get glass => '玻璃';
+	@override String get crt => 'CRT';
+	@override String get vhs => 'VHS';
+	@override String get synthwave => '合成波';
+	@override String get pixel => '像素';
+	@override String get neon => '霓虹';
+	@override String get sticker => '贴纸';
+	@override String get ticket => '票根';
+	@override String get pop => '波普';
+	@override String get strata => '地层';
+	@override String get facet => '切面';
+	@override String get tilde => '波浪号';
+}
+
 // Path: common.ratingSource
 class Translations$common$ratingSource$zh extends Translations$common$ratingSource$en {
 	Translations$common$ratingSource$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -2306,6 +2539,52 @@ class Translations$common$mediaKind$zh extends Translations$common$mediaKind$en 
 	@override String get clip => '短片';
 	@override String get photo => '照片';
 	@override String get folder => '文件夹';
+}
+
+// Path: supporter.errors
+class Translations$supporter$errors$zh extends Translations$supporter$errors$en {
+	Translations$supporter$errors$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get storeUnavailable => '无法进行购买。请确认你已登录商店，且此设备允许购买。';
+	@override String get productNotFound => '你的商店目前无法购买主题与图标包。';
+	@override String get productQueryFailed => '无法加载价格。请检查网络连接后重试。';
+	@override String get purchaseFailed => '购买未完成。请重试。';
+	@override String get restoreFailed => '无法连接到商店以恢复你的购买。请重试。';
+	@override String get nothingToRestore => '未在此商店账户中找到主题与图标包购买记录。';
+}
+
+// Path: themeEditor.slots
+class Translations$themeEditor$slots$zh extends Translations$themeEditor$slots$en {
+	Translations$themeEditor$slots$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get bg => '背景';
+	@override String get surface => '表面';
+	@override String get outline => '描边';
+	@override String get text => '文字';
+	@override String get textMuted => '次要文字';
+	@override String get accent => '强调色';
+}
+
+// Path: themeEditor.contrast
+class Translations$themeEditor$contrast$zh extends Translations$themeEditor$contrast$en {
+	Translations$themeEditor$contrast$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get textOnBg => '背景上的文字';
+	@override String get textOnSurface => '表面上的文字';
+	@override String get textMutedOnBg => '背景上的次要文字';
+	@override String get textMutedOnSurface => '表面上的次要文字';
+	@override String get accentOnBg => '背景上的强调色';
+	@override String get accentOnSurface => '表面上的强调色';
+	@override String get labelOnAccent => '强调色上的按钮文字';
 }
 
 // Path: hotkeys.actions
@@ -2442,6 +2721,20 @@ class Translations$accountPreferences$mediaReviewsOptions$zh extends Translation
 	@override String get nobody => '隐藏';
 }
 
+// Path: discover.person
+class Translations$discover$person$zh extends Translations$discover$person$en {
+	Translations$discover$person$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get born => '出生';
+	@override String get died => '逝世';
+	@override String get birthplace => '出生地';
+	@override String dateWithAge({required Object date, required Object age}) => '${date}（${age} 岁）';
+	@override String dateWithAgeAtDeath({required Object date, required Object age}) => '${date}（享年 ${age} 岁）';
+}
+
 // Path: libraries.tabs
 class Translations$libraries$tabs$zh extends Translations$libraries$tabs$en {
 	Translations$libraries$tabs$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -2532,10 +2825,10 @@ class Translations$libraries$advancedFilters$zh extends Translations$libraries$a
 	// Translations
 	@override String get include => '包含';
 	@override String get exclude => '排除';
-	@override String get any => '任意';
+	@override String get any => '不限';
 	@override String get yes => '是';
 	@override String get no => '否';
-	@override String not({required Object value}) => '非 ${value}';
+	@override String not({required Object value}) => '排除 ${value}';
 	@override String valueCount({required Object count}) => '已选 ${count} 项';
 	@override String valueCountExcluded({required Object count}) => '已排除 ${count} 项';
 	@override String get searchValues => '搜索值';
@@ -2544,14 +2837,14 @@ class Translations$libraries$advancedFilters$zh extends Translations$libraries$a
 	@override String get matchNotContains => '不包含';
 	@override String get matchIs => '是';
 	@override String get matchIsNot => '不是';
-	@override String get matchBeginsWith => '开头是';
-	@override String get matchEndsWith => '结尾是';
-	@override String get textHint => '输入要匹配的文字';
+	@override String get matchBeginsWith => '开头为';
+	@override String get matchEndsWith => '结尾为';
+	@override String get textHint => '输入以匹配';
 	@override String get from => '从';
-	@override String get to => '到';
+	@override String get to => '至';
 	@override String range({required Object from, required Object to}) => '${from} 至 ${to}';
 	@override String atLeast({required Object value}) => '${value} 及以上';
-	@override String atMost({required Object value}) => '最多 ${value}';
+	@override String atMost({required Object value}) => '${value} 及以下';
 	@override String dateLastDays({required Object count}) => '最近 ${count} 天';
 	@override String get dateLastYear => '过去一年';
 	@override String dateOlderThanDays({required Object count}) => '早于 ${count} 天前';
@@ -2758,6 +3051,8 @@ class Translations$explore$detail$zh extends Translations$explore$detail$en {
 	@override String get watchOn => '观看平台';
 	@override String get watchTrailer => '观看预告片';
 	@override String openOn({required Object site}) => '在 ${site} 打开';
+	@override String get trailerUnavailable => '无法在此设备上打开预告片';
+	@override String get linkUnavailable => '无法在此设备上打开链接';
 	@override String get crew => '演职人员';
 	@override String get ratings => '评分';
 	@override String get schedule => '播出时间';
@@ -2808,13 +3103,68 @@ class Translations$watchTogether$notices$zh extends Translations$watchTogether$n
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
+	@override String pressedPlay({required Object name}) => '${name} 按下了播放';
+	@override String get playbackStarted => '已开始播放';
 	@override String paused({required Object name}) => '${name} 暂停了播放';
+	@override String get playbackPaused => '已暂停播放';
+	@override String jumpedTo({required Object name, required Object position}) => '${name} 跳转到了 ${position}';
+	@override String roomJumpedTo({required Object position}) => '已跳转到 ${position}';
 	@override String changedSpeed({required Object name, required Object speed}) => '${name} 将速度设为 ${speed}';
+	@override String speedChanged({required Object speed}) => '速度已设为 ${speed}';
+	@override String startedMedia({required Object name, required Object title}) => '${name} 开始播放 ${title}';
+	@override String mediaStarted({required Object title}) => '正在播放 ${title}';
+	@override String stoppedMedia({required Object name}) => '${name} 停止了视频';
+	@override String get mediaStopped => '视频已停止';
 	@override String waitingFor({required Object name}) => '正在等待 ${name}…';
+	@override String get waitingForSomeone => '正在等待其他人跟上…';
+	@override String get finished => '已播放完毕';
 	@override String hostChangedTo({required Object name}) => '${name} 现在是主持人';
 	@override String get youAreNowHost => '你现在是主持人';
 	@override String joined({required Object name}) => '${name} 已加入';
 	@override String left({required Object name}) => '${name} 已离开';
+	@override String get controlRefused => '只有主持人可以控制播放';
+	@override String get searchFailed => '无法在部分服务器上搜索房间的视频';
+	@override String get playBlocked => '按下播放即可开始';
+	@override String get shareFailed => '无法与房间分享此视频';
+	@override String get downloadNotShared => '下载内容所属的服务器离线时，无法与房间分享';
+	@override String get openFailed => '无法打开房间的视频';
+}
+
+// Path: watchTogether.ended
+class Translations$watchTogether$ended$zh extends Translations$watchTogether$ended$en {
+	Translations$watchTogether$ended$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get ended => '主持人已结束房间';
+	@override String get kicked => '你已被移出房间';
+	@override String get expired => '房间已过期';
+	@override String get replaced => '你已在另一台设备上加入此房间';
+	@override String get lost => '与房间的连接已断开';
+}
+
+// Path: watchTogether.errors
+class Translations$watchTogether$errors$zh extends Translations$watchTogether$errors$en {
+	Translations$watchTogether$errors$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get invalidCode => '这不是房间代码。代码由 6 位字母和数字组成，不含 0、1、I、L 或 O。';
+	@override String get roomNotFound => '没有使用此代码的房间。该房间可能已结束。';
+	@override String get roomFull => '该房间已满。';
+	@override String get roomLocked => '主持人已锁定该房间。';
+	@override String get relayFull => '“一起看”当前繁忙。请稍后再试。';
+	@override String get unreachable => '无法连接到“一起看”中继服务器。请检查网络连接。';
+	@override String get rateLimited => '尝试次数过多。请稍等片刻后重试。';
+	@override String get clientBlocked => '此版本的 Plezy 无法使用该中继服务器。请更新应用。';
+	@override String get forbidden => '只有主持人可以执行此操作。';
+	@override String get notInRoom => '你不在房间中。';
+	@override String get alreadyInRoom => '你已在房间中。';
+	@override String get resumeFailed => '无法重新加入房间。';
+	@override String get unsupported => '该中继服务器不支持此操作。';
+	@override String get generic => '出现问题。请重试。';
 }
 
 // Path: downloads.backgroundWarning
@@ -2860,6 +3210,7 @@ class Translations$downloads$groupings$zh extends Translations$downloads$groupin
 
 	// Translations
 	@override String get library => '媒体库';
+	@override String get collections => '合集';
 }
 
 // Path: companionRemote.session
@@ -2974,6 +3325,17 @@ class Translations$services$names$zh extends Translations$services$names$en {
 	@override String get mdblist => 'MDBList';
 }
 
+// Path: services.simklReconnect
+class Translations$services$simklReconnect$zh extends Translations$services$simklReconnect$en {
+	Translations$services$simklReconnect$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '重新连接 Simkl';
+	@override String get subtitle => 'Simkl 即将停用此连接所使用的登录方式。重新连接将打开 simkl.com 以授权 Plezy — Plezy 永远不会看到你的密码。你的观看记录仍保留在 Simkl 上。';
+}
+
 // Path: services.deviceCode
 class Translations$services$deviceCode$zh extends Translations$services$deviceCode$en {
 	Translations$services$deviceCode$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -3042,6 +3404,37 @@ extension on TranslationsZh {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'appIcon.title' => '应用图标',
+			'appIcon.defaultIcon' => '默认',
+			'appIcon.current' => '当前图标',
+			'appIcon.locked' => '包含在主题与图标包中',
+			'appIcon.lockedHint' => '备用图标包含在主题与图标包中。',
+			'appIcon.changeFailed' => '无法更改应用图标',
+			'appIcon.launcherHint' => '离开 Plezy 后，新图标将显示在主屏幕上。',
+			'appIcon.tvLauncherHint' => '离开 Plezy 后将显示新横幅。在电视重启之前，Android TV 可能仍会显示旧横幅。',
+			'appIcon.names.midnight' => '午夜',
+			'appIcon.names.ember' => '余烬',
+			'appIcon.names.paper' => '纸张',
+			'appIcon.names.oled' => 'OLED',
+			'appIcon.names.line' => '线条',
+			'appIcon.names.ocean' => '海洋',
+			'appIcon.names.ultraviolet' => '紫外',
+			'appIcon.names.matcha' => '抹茶',
+			'appIcon.names.sunset' => '日落',
+			'appIcon.names.gold' => '金色',
+			'appIcon.names.titanium' => '钛金',
+			'appIcon.names.glass' => '玻璃',
+			'appIcon.names.crt' => 'CRT',
+			'appIcon.names.vhs' => 'VHS',
+			'appIcon.names.synthwave' => '合成波',
+			'appIcon.names.pixel' => '像素',
+			'appIcon.names.neon' => '霓虹',
+			'appIcon.names.sticker' => '贴纸',
+			'appIcon.names.ticket' => '票根',
+			'appIcon.names.pop' => '波普',
+			'appIcon.names.strata' => '地层',
+			'appIcon.names.facet' => '切面',
+			'appIcon.names.tilde' => '波浪号',
 			'auth.signInWithPlex' => '使用 Plex 登录',
 			'auth.showQRCode' => '显示二维码',
 			'auth.authenticate' => '验证',
@@ -3154,6 +3547,29 @@ extension on TranslationsZh {
 			'update.downloadBusy' => '另一个更新下载正在结束，请稍后重试。',
 			'update.latestVersion' => '当前已是最新版本',
 			'update.checkFailed' => '无法检查更新',
+			'supporter.title' => '主题与图标包',
+			'supporter.intro' => '可选的一次性购买，提供以下外观类附加内容：',
+			'supporter.presetThemes' => '预设主题',
+			'supporter.presetThemesDescription' => '余烬、冰川、森林、梅子和纸张',
+			'supporter.customTheme' => '自定义主题',
+			'supporter.customThemeDescription' => '自行挑选每种颜色',
+			'supporter.appIcons' => '应用图标',
+			'supporter.appIconsDescription' => '选择备用 Plezy 图标',
+			'supporter.buy' => ({required Object price}) => '以 ${price} 购买',
+			'supporter.loadingPrice' => '正在加载价格…',
+			'supporter.restore' => '恢复购买',
+			'supporter.pending' => '你的购买正在等待付款或批准。商店完成处理后，附加内容将立即解锁。',
+			'supporter.thankYouTitle' => '感谢你的购买',
+			'supporter.thankYouBody' => '主题与图标包已解锁。',
+			'supporter.tileSubtitle' => '一次性购买即可解锁主题和应用图标',
+			'supporter.tileSubtitleThemesOnly' => '一次性购买即可解锁主题',
+			'supporter.tileUnlocked' => '已解锁 — 感谢你的购买',
+			'supporter.errors.storeUnavailable' => '无法进行购买。请确认你已登录商店，且此设备允许购买。',
+			'supporter.errors.productNotFound' => '你的商店目前无法购买主题与图标包。',
+			'supporter.errors.productQueryFailed' => '无法加载价格。请检查网络连接后重试。',
+			'supporter.errors.purchaseFailed' => '购买未完成。请重试。',
+			'supporter.errors.restoreFailed' => '无法连接到商店以恢复你的购买。请重试。',
+			'supporter.errors.nothingToRestore' => '未在此商店账户中找到主题与图标包购买记录。',
 			'settings.title' => '设置',
 			'settings.supportDeveloper' => '支持 Plezy',
 			'settings.supportDeveloperDescription' => '通过 Liberapay 捐赠支持开发',
@@ -3170,13 +3586,18 @@ extension on TranslationsZh {
 			'settings.showHeroSectionDescription' => '在主屏幕上显示精选内容轮播区',
 			'settings.secondsLabel' => '秒',
 			'settings.minutesLabel' => '分钟',
-			'settings.secondsShort' => 's',
-			'settings.minutesShort' => 'm',
+			'settings.secondsShort' => '秒',
+			'settings.minutesShort' => '分钟',
 			'settings.durationHint' => ({required Object min, required Object max}) => '输入时长（${min}–${max}）',
 			'settings.systemTheme' => '系统',
 			'settings.lightTheme' => '浅色',
 			'settings.darkTheme' => '深色',
 			'settings.oledTheme' => 'OLED',
+			'settings.emberTheme' => '余烬',
+			'settings.glacierTheme' => '冰川',
+			'settings.forestTheme' => '森林',
+			'settings.plumTheme' => '梅子',
+			'settings.paperTheme' => '纸张',
 			'settings.libraryDensity' => '媒体库密度',
 			'settings.displayScale' => '界面缩放',
 			'settings.projectorUiSize' => '投影仪界面大小',
@@ -3281,6 +3702,7 @@ extension on TranslationsZh {
 			'settings.videoPlayerNavigation' => '视频播放器导航',
 			'settings.videoPlayerNavigationDescription' => '使用方向键导航视频播放器控件',
 			'settings.watchTogetherRelay' => '一起看中继服务器',
+			'settings.watchTogetherRelayDescription' => '除非自行设置，否则使用公共 Open Watch Party 中继服务器',
 			'settings.watchTogetherRelayHint' => 'https://my-relay.example.com',
 			'settings.watchTogetherRelayInvalid' => '请输入有效的 HTTP 或 HTTPS 中继服务器基础 URL。',
 			'settings.crashReporting' => '崩溃报告',
@@ -3306,7 +3728,7 @@ extension on TranslationsZh {
 			'settings.importSettingsInvalidFile' => '此文件不是有效的 Plezy 设置导出',
 			'settings.importSettingsNoUser' => '导入设置前请先登录',
 			'settings.shortcutsReset' => '快捷键已重置为默认值',
-			'settings.resetShortcutsConfirm' => '这会用默认设置替换你自定义的快捷键。是否继续？',
+			'settings.resetShortcutsConfirm' => '这将用默认快捷键替换你的自定义快捷键。继续吗？',
 			'settings.about' => '关于',
 			'settings.aboutDescription' => '应用程序信息和许可证',
 			'settings.updates' => '更新',
@@ -3391,15 +3813,16 @@ extension on TranslationsZh {
 			'settings.audioPassthrough' => '音频直通',
 			'settings.audioPassthroughDescription' => '将 Dolby/DTS 音频不经重新编码直接发送到功放或电视，保留环绕声。如果没有声音，请关闭。',
 			'settings.audioPassthroughDescriptionApple' => '对 Dolby Digital Plus（含 Atmos）使用 Apple 原生 Dolby 解码器。DTS 和 TrueHD 仍以多声道 PCM 播放。如果没有声音，请关闭。',
+			'settings.audioPassthroughDescriptionAppleSpatial' => '对 Dolby Digital Plus（含 Atmos）使用 Apple 原生 Dolby 解码器。在 iOS、iPadOS 和 tvOS 26 或更高版本上，TrueHD Atmos 和 DTS:X 以空间音频播放。其他 DTS 和 TrueHD 音轨以多声道 PCM 播放。如果没有声音，请关闭。',
 			'settings.audioPassthroughOverriddenByNormalization' => '响度标准化开启时停用',
 			'settings.audioChannelLimit' => '音频声道',
-			'settings.audioChannelLimitDescription' => '为无法播放全部声道的扬声器、耳机或 HDMI 设备混音解码后的音频',
+			'settings.audioChannelLimitDescription' => '为无法播放所有声道的扬声器、耳机或 HDMI 设备下混解码后的音频',
 			'settings.audioChannelLimitOriginal' => '原始',
 			'settings.audioChannelLimitOriginalDescription' => '播放音轨中的所有声道',
 			'settings.audioChannelLimitSurround51' => '最多 5.1',
-			'settings.audioChannelLimitSurround51Description' => '为只接受 5.1 PCM 的电视和功放把 7.1 混音为 5.1。不影响直通。',
+			'settings.audioChannelLimitSurround51Description' => '为仅支持 5.1 PCM 的电视和功放将 7.1 下混为 5.1。不影响直通。',
 			'settings.audioChannelLimitStereo' => '立体声',
-			'settings.audioChannelLimitStereoDescription' => '为立体声扬声器或耳机混音为双声道。会关闭直通。',
+			'settings.audioChannelLimitStereoDescription' => '下混为双声道，适用于立体声扬声器或耳机。将关闭直通。',
 			'settings.downmixCenterBoost' => '中置声道增强',
 			'settings.downmixCenterBoostValue' => ({required Object db}) => '${db} dB',
 			'settings.downmixCenterBoostLabel' => '增强（dB）',
@@ -3428,6 +3851,12 @@ extension on TranslationsZh {
 			'settings.hdrSdrConversionPlayerDescription' => '由播放器转换。色彩一致，但在低端电视盒上 4K 可能卡顿',
 			'settings.deinterlace' => '去隔行',
 			'settings.deinterlaceDescription' => '消除隔行扫描视频中的梳状伪影（仅 mpv 播放器）',
+			'settings.deinterlaceOff' => '关闭',
+			'settings.deinterlaceOffDescription' => '按解码原样显示隔行扫描视频',
+			'settings.deinterlaceVideo' => '视频',
+			'settings.deinterlaceVideoDescription' => '将每一场转换为完整的一帧。适用于为电视拍摄的视频，如体育、新闻和音乐会',
+			'settings.deinterlaceFilm' => '电影',
+			'settings.deinterlaceFilmDescription' => '还原经胶转磁（telecine）处理为 29.97 fps 的电影和动画的原始帧，常见于 NTSC DVD。为电视拍摄的视频会出现卡顿。直播电视使用“视频”模式',
 			'settings.requireProfileSelectionOnOpen' => '打开应用时选择用户资料',
 			'settings.requireProfileSelectionOnOpenDescription' => '每次打开应用时都显示用户资料选择界面',
 			'settings.forceTvMode' => '强制 TV 模式',
@@ -3477,12 +3906,53 @@ extension on TranslationsZh {
 			'settings.scopePlaybackSpeed' => '播放速度',
 			'settings.scopeShaderPreset' => '着色器预设',
 			'settings.scopeAspectRatio' => '宽高比',
+			'settings.scopeZoom' => '缩放',
 			'settings.scopeSyncOffsets' => '音频和字幕同步',
 			'settings.playerScopeOff' => '不保存',
 			'settings.playerScopeGlobal' => '所有位置',
 			'settings.playerScopeLibrary' => '按媒体库',
 			'settings.playerScopeTitle' => '按剧集或电影',
 			'settings.exportDialogTitle' => '导出 Plezy 设置',
+			'themeEditor.builtIn' => '内置',
+			'themeEditor.presets' => '预设',
+			_ => null,
+		} ?? switch (path) {
+			'themeEditor.custom' => '自定义',
+			'themeEditor.customEmpty' => '尚未创建',
+			'themeEditor.editCustom' => '编辑自定义主题',
+			'themeEditor.editCustomDescription' => '自行选择每种颜色',
+			'themeEditor.locked' => '通过主题与图标包解锁',
+			'themeEditor.savedLocked' => '已保存 — 通过主题与图标包解锁',
+			'themeEditor.title' => '自定义主题',
+			'themeEditor.startFrom' => '从现有主题开始',
+			'themeEditor.startFromDescription' => '从其他主题复制所有颜色',
+			'themeEditor.colors' => '颜色',
+			'themeEditor.preview' => '预览',
+			'themeEditor.slots.bg' => '背景',
+			'themeEditor.slots.surface' => '表面',
+			'themeEditor.slots.outline' => '描边',
+			'themeEditor.slots.text' => '文字',
+			'themeEditor.slots.textMuted' => '次要文字',
+			'themeEditor.slots.accent' => '强调色',
+			'themeEditor.opacity' => '不透明度',
+			'themeEditor.hexHint' => '#RRGGBB 或 #AARRGGBB',
+			'themeEditor.fromOtherThemes' => '来自其他主题',
+			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} · ${color}',
+			'themeEditor.contrast.textOnBg' => '背景上的文字',
+			'themeEditor.contrast.textOnSurface' => '表面上的文字',
+			'themeEditor.contrast.textMutedOnBg' => '背景上的次要文字',
+			'themeEditor.contrast.textMutedOnSurface' => '表面上的次要文字',
+			'themeEditor.contrast.accentOnBg' => '背景上的强调色',
+			'themeEditor.contrast.accentOnSurface' => '表面上的强调色',
+			'themeEditor.contrast.labelOnAccent' => '强调色上的按钮文字',
+			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}：${ratio}:1，低于建议的 ${minimum}:1',
+			'themeEditor.discardTitle' => '放弃更改？',
+			'themeEditor.discardMessage' => '未保存的颜色更改将会丢失。',
+			'themeEditor.discard' => '放弃',
+			'themeEditor.previewCardTitle' => ({required Object number}) => '第${number}集',
+			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '剩余 ${minutes} 分钟',
+			'themeEditor.previewSwitch' => '自动播放',
+			'themeEditor.previewMutedText' => '次要文字看起来是这样的',
 			'search.hint' => '搜索电影、剧集、音乐…',
 			'search.tryDifferentTerm' => '尝试不同的搜索词',
 			'search.searchYourMedia' => '搜索媒体',
@@ -3553,8 +4023,6 @@ extension on TranslationsZh {
 			'fileInfo.aspectRatio' => '宽高比',
 			'fileInfo.pixelAspectRatio' => '像素宽高比',
 			'fileInfo.profile' => '编码配置',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.level' => '级别',
 			'fileInfo.bitDepth' => '位深度',
 			'fileInfo.pixelFormat' => '像素格式',
@@ -3761,13 +4229,13 @@ extension on TranslationsZh {
 			'videoControls.rotationLockButton' => '旋转锁定',
 			'videoControls.lockScreen' => '锁定屏幕',
 			'videoControls.screenLockButton' => '屏幕锁定',
-			'videoControls.longPressToUnlock' => '长按解锁',
 			'videoControls.timelineSlider' => '视频时间轴',
 			'videoControls.volumeSlider' => '音量滑块',
 			'videoControls.endsAt' => ({required Object time}) => '结束时间：${time}',
 			'videoControls.pipActive' => '正在以画中画模式播放',
 			'videoControls.pipFailed' => '画中画启动失败',
 			'videoControls.screenshotSaved' => '截图已保存',
+			'videoControls.screenshotFailed' => '无法截图',
 			'videoControls.zoomPercent' => ({required Object percent}) => '缩放 ${percent}%',
 			'videoControls.volumePercent' => ({required Object percent}) => '音量 ${percent}%',
 			'videoControls.pipErrors.androidVersion' => '需要 Android 8.0 或更高版本',
@@ -3789,6 +4257,7 @@ extension on TranslationsZh {
 			'videoControls.subtitleDownloaded' => '字幕已下载',
 			'videoControls.subtitleDownloadedNotApplied' => '字幕已下载，但无法选择',
 			'videoControls.subtitleDownloadFailed' => '字幕下载失败',
+			'videoControls.subtitleDownloadTimedOut' => '字幕未及时出现，下载可能已失败',
 			'videoControls.searchLanguages' => '搜索语言…',
 			'videoControls.skipIntro' => '跳过片头',
 			'videoControls.skipCredits' => '跳过片尾',
@@ -3922,7 +4391,7 @@ extension on TranslationsZh {
 			'profiles.signOutPlexTitle' => '退出 Plex 登录？',
 			'profiles.signOutPlexMessage' => ({required Object displayName}) => '要移除 ${displayName} 和所有 Plex Home 用户吗？可随时重新登录。',
 			'profiles.signOutPlexDeleteDownloads' => '同时删除下载内容',
-			'profiles.signOutPlexDeleteDownloadsDescription' => '否则它们会保留在此设备上，重新登录此帐户后会恢复。',
+			'profiles.signOutPlexDeleteDownloadsDescription' => '否则下载内容将保留在此设备上，并在你重新登录此账户时恢复。',
 			'profiles.signedOutPlex' => '已退出 Plex 登录。',
 			'profiles.signOutFailed' => '退出登录失败。',
 			'profiles.sectionTitle' => '用户资料',
@@ -3960,6 +4429,8 @@ extension on TranslationsZh {
 			'profiles.borrowExplain' => '使用另一个用户资料的连接。受 PIN 保护的用户资料需要输入 PIN。',
 			'profiles.borrowEmpty' => '暂无可用连接。',
 			'profiles.borrowEmptySubtitle' => '请先将 Plex、Jellyfin 或 Emby 连接到另一个用户资料。',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowLoadFailed' => '无法加载可用连接。请重试。',
 			'profiles.borrowFromProfile' => ({required Object displayName}) => '来自 ${displayName}',
 			'profiles.borrowConnectionBorrowed' => '连接已添加。',
@@ -4067,10 +4538,13 @@ extension on TranslationsZh {
 			'discover.movie' => '电影',
 			'discover.tvShow' => '电视剧',
 			'discover.minutesLeft' => ({required Object minutes}) => '剩余 ${minutes} 分钟',
-			_ => null,
-		} ?? switch (path) {
 			'discover.moreLikeThis' => '更多类似内容',
 			'discover.titleCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 个标题', ), 
+			'discover.person.born' => '出生',
+			'discover.person.died' => '逝世',
+			'discover.person.birthplace' => '出生地',
+			'discover.person.dateWithAge' => ({required Object date, required Object age}) => '${date}（${age} 岁）',
+			'discover.person.dateWithAgeAtDeath' => ({required Object date, required Object age}) => '${date}（享年 ${age} 岁）',
 			'errors.searchFailed' => ({required Object error}) => '搜索失败：${error}',
 			'errors.searchUnavailable' => '搜索无法连接任何媒体服务器。',
 			'errors.connectionTimeout' => ({required Object context}) => '加载 ${context} 时连接超时',
@@ -4178,10 +4652,10 @@ extension on TranslationsZh {
 			'libraries.sortLabels.library' => '媒体库',
 			'libraries.advancedFilters.include' => '包含',
 			'libraries.advancedFilters.exclude' => '排除',
-			'libraries.advancedFilters.any' => '任意',
+			'libraries.advancedFilters.any' => '不限',
 			'libraries.advancedFilters.yes' => '是',
 			'libraries.advancedFilters.no' => '否',
-			'libraries.advancedFilters.not' => ({required Object value}) => '非 ${value}',
+			'libraries.advancedFilters.not' => ({required Object value}) => '排除 ${value}',
 			'libraries.advancedFilters.valueCount' => ({required Object count}) => '已选 ${count} 项',
 			'libraries.advancedFilters.valueCountExcluded' => ({required Object count}) => '已排除 ${count} 项',
 			'libraries.advancedFilters.searchValues' => '搜索值',
@@ -4190,14 +4664,14 @@ extension on TranslationsZh {
 			'libraries.advancedFilters.matchNotContains' => '不包含',
 			'libraries.advancedFilters.matchIs' => '是',
 			'libraries.advancedFilters.matchIsNot' => '不是',
-			'libraries.advancedFilters.matchBeginsWith' => '开头是',
-			'libraries.advancedFilters.matchEndsWith' => '结尾是',
-			'libraries.advancedFilters.textHint' => '输入要匹配的文字',
+			'libraries.advancedFilters.matchBeginsWith' => '开头为',
+			'libraries.advancedFilters.matchEndsWith' => '结尾为',
+			'libraries.advancedFilters.textHint' => '输入以匹配',
 			'libraries.advancedFilters.from' => '从',
-			'libraries.advancedFilters.to' => '到',
+			'libraries.advancedFilters.to' => '至',
 			'libraries.advancedFilters.range' => ({required Object from, required Object to}) => '${from} 至 ${to}',
 			'libraries.advancedFilters.atLeast' => ({required Object value}) => '${value} 及以上',
-			'libraries.advancedFilters.atMost' => ({required Object value}) => '最多 ${value}',
+			'libraries.advancedFilters.atMost' => ({required Object value}) => '${value} 及以下',
 			'libraries.advancedFilters.dateLastDays' => ({required Object count}) => '最近 ${count} 天',
 			'libraries.advancedFilters.dateLastYear' => '过去一年',
 			'libraries.advancedFilters.dateOlderThanDays' => ({required Object count}) => '早于 ${count} 天前',
@@ -4389,6 +4863,8 @@ extension on TranslationsZh {
 			'explore.detail.watchOn' => '观看平台',
 			'explore.detail.watchTrailer' => '观看预告片',
 			'explore.detail.openOn' => ({required Object site}) => '在 ${site} 打开',
+			'explore.detail.trailerUnavailable' => '无法在此设备上打开预告片',
+			'explore.detail.linkUnavailable' => '无法在此设备上打开链接',
 			'explore.detail.crew' => '演职人员',
 			'explore.detail.ratings' => '评分',
 			'explore.detail.schedule' => '播出时间',
@@ -4467,6 +4943,8 @@ extension on TranslationsZh {
 			'liveTv.recordingCancelled' => '录制已取消',
 			'liveTv.recordingRuleDeleted' => '录制规则已删除',
 			'liveTv.processRecordingRules' => '重新评估规则',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingInProgress' => '正在录制',
 			'liveTv.recordingsCount' => ({required Object count}) => '已安排 ${count} 项录制',
 			'liveTv.editRule' => '编辑规则',
@@ -4569,32 +5047,151 @@ extension on TranslationsZh {
 			'music.discography.compilations' => '合集',
 			'watchTogether.title' => '一起看',
 			'watchTogether.description' => '与朋友和家人同步观看内容',
+			'watchTogether.createRoom' => '创建房间',
+			'watchTogether.creatingRoom' => '正在创建房间…',
+			'watchTogether.joinRoom' => '加入房间',
+			'watchTogether.joiningRoom' => '正在加入房间…',
+			'watchTogether.connecting' => '正在连接…',
+			'watchTogether.relayPublic' => '房间使用公共 Open Watch Party 中继服务器。',
+			'watchTogether.relayCustom' => ({required Object url}) => '房间使用你位于 ${url} 的中继服务器。',
 			'watchTogether.recentRooms' => '最近的房间',
+			'watchTogether.roomActions' => '房间操作',
 			'watchTogether.renameRoom' => '重命名房间',
 			'watchTogether.removeRoom' => '移除',
+			'watchTogether.enterRoomCode' => '输入主持人提供的 6 位代码。',
+			'watchTogether.roomCode' => '房间代码',
+			'watchTogether.paste' => '粘贴',
+			'watchTogether.noCodeInClipboard' => '剪贴板中没有房间代码',
+			'watchTogether.copyCode' => '复制代码',
+			'watchTogether.codeCopied' => '房间代码已复制',
+			'watchTogether.shareInvite' => '分享邀请',
+			'watchTogether.inviteCopied' => '邀请已复制。请将其粘贴到消息中。',
+			'watchTogether.inviteMessage' => ({required Object code}) => '加入我在 Plezy 中的“一起看”房间：打开“一起看”，选择“加入房间”，然后输入 ${code}。',
 			'watchTogether.openSessionControls' => '打开“一起看”会话控制',
+			'watchTogether.reconnecting' => '正在重新连接…',
+			'watchTogether.reconnectingDescription' => '连接已中断。你将自动重新加入房间。',
+			'watchTogether.connected' => '已连接',
+			'watchTogether.disconnected' => '已断开连接',
 			'watchTogether.youAreHost' => '你是主持人',
+			'watchTogether.hostedBy' => ({required Object name}) => '由 ${name} 主持',
 			'watchTogether.hostControlsPlayback' => '主持人控制播放',
 			'watchTogether.anyoneCanControl' => '任何人都可以控制播放',
+			'watchTogether.roomLocked' => '房间已锁定',
+			'watchTogether.nowPlaying' => '正在播放',
+			'watchTogether.nothingPlaying' => '未在播放',
+			'watchTogether.nothingPlayingHost' => '从任意媒体库播放内容，即可与房间成员分享。',
+			'watchTogether.nothingPlayingGuest' => '主持人播放内容后，将在此处打开。',
+			'watchTogether.notShareable' => '此视频没有匹配的影视目录条目，因此只有能访问同一服务器的人才能播放。',
+			'watchTogether.searching' => '正在你的媒体库中查找此视频…',
+			'watchTogether.yourCopy' => '你的副本',
+			'watchTogether.sharingYourCopy' => '你正在分享你的副本',
+			'watchTogether.playingOtherLength' => ({required Object difference}) => '正在播放你的副本（${difference}）',
+			'watchTogether.mismatchTitle' => '你的副本时长不同',
+			'watchTogether.mismatchDescription' => ({required Object difference}) => '你最接近的副本比房间的视频${difference}。它可能是其他剪辑版或版本。',
+			'watchTogether.playAnyway' => '仍要播放',
+			'watchTogether.chooseAnotherCopy' => '选择其他副本',
+			'watchTogether.dontPlay' => '不播放',
+			'watchTogether.unavailableTitle' => '你没有此视频',
+			'watchTogether.unavailableDescription' => 'Plezy 在你的媒体库中找不到它。请自行选择副本或重新搜索。',
+			'watchTogether.chooseCopy' => '选择副本',
+			'watchTogether.searchAgain' => '重新搜索',
+			'watchTogether.noCandidates' => '在你的媒体库中未找到副本。',
+			'watchTogether.choiceFailed' => '无法为房间播放此副本',
+			'watchTogether.lengthLonger' => ({required Object duration}) => '长 ${duration}',
+			'watchTogether.lengthShorter' => ({required Object duration}) => '短 ${duration}',
+			'watchTogether.lengthSame' => '时长相同',
+			'watchTogether.lengthUnknown' => '时长未知',
 			'watchTogether.joinCurrentPlayback' => '加入当前播放',
 			'watchTogether.joinCurrentPlaybackDescription' => '加入主持人当前正在观看的内容',
+			'watchTogether.stopMedia' => '为所有人停止视频',
+			'watchTogether.syncOffset' => '同步偏移',
+			'watchTogether.syncOffsetDescription' => '如果你的视频比房间快或慢，可在此调整。',
+			'watchTogether.offsetHint' => ({required Object difference}) => '你的副本比房间的视频${difference}。',
+			'watchTogether.applyDifference' => ({required Object offset}) => '使用 ${offset}',
+			'watchTogether.offsetMinusSecond' => '-1 秒',
+			'watchTogether.offsetMinusTenth' => '-100 毫秒',
+			'watchTogether.offsetPlusTenth' => '+100 毫秒',
+			'watchTogether.offsetPlusSecond' => '+1 秒',
 			'watchTogether.participants' => '参与者',
+			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 位参与者', ), 
 			'watchTogether.hostBadge' => '主持人',
+			'watchTogether.nameYou' => ({required Object name}) => '${name}（你）',
+			'watchTogether.playerIdle' => '空闲',
+			'watchTogether.playerLoading' => '加载中',
+			'watchTogether.playerReady' => '就绪',
+			'watchTogether.playerBuffering' => '缓冲中',
+			'watchTogether.matchSearching' => '搜索中',
+			'watchTogether.matchMatched' => '有此视频',
+			'watchTogether.matchMismatched' => '时长不同',
+			'watchTogether.matchUnavailable' => '没有此视频',
+			'watchTogether.participantOffset' => ({required Object offset}) => '偏移 ${offset}',
 			'watchTogether.makeHost' => '设为主持人',
-			_ => null,
-		} ?? switch (path) {
 			'watchTogether.makeHostQuestion' => '移交主持人？',
 			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name} 将控制播放并主导所有人的会话。',
 			'watchTogether.transfer' => '移交',
+			'watchTogether.removeParticipant' => '移出房间',
+			'watchTogether.removeParticipantQuestion' => ({required Object name}) => '移除 ${name}？',
+			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name} 将离开房间。除非你锁定房间，否则对方仍可使用代码重新加入。',
+			'watchTogether.remove' => '移除',
+			'watchTogether.roomSettings' => '房间设置',
+			'watchTogether.letEveryoneControl' => '允许所有人控制播放',
+			'watchTogether.lockRoom' => '锁定房间',
+			'watchTogether.lockRoomDescription' => '新成员无法加入',
+			'watchTogether.leaveRoom' => '离开房间',
+			'watchTogether.leaveRoomQuestion' => '离开房间？',
+			'watchTogether.leaveRoomConfirm' => '你可以使用房间代码重新加入。',
 			'watchTogether.leave' => '离开',
+			'watchTogether.endRoom' => '结束房间',
+			'watchTogether.endRoomQuestion' => '结束房间？',
+			'watchTogether.endRoomConfirm' => '这将为所有人结束此房间。',
 			'watchTogether.end' => '结束',
+			'watchTogether.playBlockedTitle' => '播放未开始',
+			'watchTogether.playBlockedDescription' => '按下播放，开始与房间成员一起观看。',
+			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name} 按下了播放',
+			'watchTogether.notices.playbackStarted' => '已开始播放',
 			'watchTogether.notices.paused' => ({required Object name}) => '${name} 暂停了播放',
+			'watchTogether.notices.playbackPaused' => '已暂停播放',
+			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name} 跳转到了 ${position}',
+			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => '已跳转到 ${position}',
 			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name} 将速度设为 ${speed}',
+			'watchTogether.notices.speedChanged' => ({required Object speed}) => '速度已设为 ${speed}',
+			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name} 开始播放 ${title}',
+			'watchTogether.notices.mediaStarted' => ({required Object title}) => '正在播放 ${title}',
+			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} 停止了视频',
+			'watchTogether.notices.mediaStopped' => '视频已停止',
 			'watchTogether.notices.waitingFor' => ({required Object name}) => '正在等待 ${name}…',
+			'watchTogether.notices.waitingForSomeone' => '正在等待其他人跟上…',
+			'watchTogether.notices.finished' => '已播放完毕',
 			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name} 现在是主持人',
 			'watchTogether.notices.youAreNowHost' => '你现在是主持人',
 			'watchTogether.notices.joined' => ({required Object name}) => '${name} 已加入',
 			'watchTogether.notices.left' => ({required Object name}) => '${name} 已离开',
+			'watchTogether.notices.controlRefused' => '只有主持人可以控制播放',
+			'watchTogether.notices.searchFailed' => '无法在部分服务器上搜索房间的视频',
+			'watchTogether.notices.playBlocked' => '按下播放即可开始',
+			'watchTogether.notices.shareFailed' => '无法与房间分享此视频',
+			'watchTogether.notices.downloadNotShared' => '下载内容所属的服务器离线时，无法与房间分享',
+			'watchTogether.notices.openFailed' => '无法打开房间的视频',
+			'watchTogether.ended.ended' => '主持人已结束房间',
+			'watchTogether.ended.kicked' => '你已被移出房间',
+			'watchTogether.ended.expired' => '房间已过期',
+			'watchTogether.ended.replaced' => '你已在另一台设备上加入此房间',
+			'watchTogether.ended.lost' => '与房间的连接已断开',
+			'watchTogether.errors.invalidCode' => '这不是房间代码。代码由 6 位字母和数字组成，不含 0、1、I、L 或 O。',
+			'watchTogether.errors.roomNotFound' => '没有使用此代码的房间。该房间可能已结束。',
+			'watchTogether.errors.roomFull' => '该房间已满。',
+			'watchTogether.errors.roomLocked' => '主持人已锁定该房间。',
+			'watchTogether.errors.relayFull' => '“一起看”当前繁忙。请稍后再试。',
+			'watchTogether.errors.unreachable' => '无法连接到“一起看”中继服务器。请检查网络连接。',
+			'watchTogether.errors.rateLimited' => '尝试次数过多。请稍等片刻后重试。',
+			'watchTogether.errors.clientBlocked' => '此版本的 Plezy 无法使用该中继服务器。请更新应用。',
+			'watchTogether.errors.forbidden' => '只有主持人可以执行此操作。',
+			'watchTogether.errors.notInRoom' => '你不在房间中。',
+			'watchTogether.errors.alreadyInRoom' => '你已在房间中。',
+			'watchTogether.errors.resumeFailed' => '无法重新加入房间。',
+			'watchTogether.errors.unsupported' => '该中继服务器不支持此操作。',
+			'watchTogether.errors.generic' => '出现问题。请重试。',
+			'watchTogether.untitledEpisode' => ({required Object number}) => '第${number}集',
 			'downloads.title' => '下载',
 			'downloads.manage' => '管理',
 			'downloads.tvShows' => '电视剧',
@@ -4614,6 +5211,9 @@ extension on TranslationsZh {
 			'downloads.episodesQueued' => ({required Object count}) => '${count} 集已加入下载队列',
 			'downloads.downloadDeleted' => '下载已删除',
 			'downloads.deleteConfirm' => ({required Object title}) => '要从此设备删除“${title}”吗？',
+			'downloads.deleteCollectionDownloads' => '删除下载',
+			'downloads.deleteCollectionDownloadsConfirm' => ({required Object title}) => '要从此设备删除“${title}”中的所有下载吗？',
+			'downloads.collectionDownloadsDeleted' => '下载已删除',
 			'downloads.cancelledDownloadTitle' => '已取消的下载',
 			'downloads.cancelledDownloadMessage' => '此下载已取消。你想怎么做？',
 			'downloads.allEpisodesAlreadyDownloaded' => '所有剧集均已下载',
@@ -4631,6 +5231,8 @@ extension on TranslationsZh {
 			'downloads.noDownloadsTree' => '暂无下载',
 			'downloads.pauseAll' => '全部暂停',
 			'downloads.resumeAll' => '全部继续',
+			'downloads.retryAll' => '全部重试',
+			'downloads.retryFailed' => '重试失败的下载',
 			'downloads.deleteAll' => '全部删除',
 			'downloads.selectVersion' => '选择版本',
 			'downloads.allEpisodes' => '所有剧集',
@@ -4699,6 +5301,7 @@ extension on TranslationsZh {
 			'downloads.backgroundWarning.linkUnavailable' => '无法在此设备上打开 dontkillmyapp.com',
 			'downloads.options' => '下载选项',
 			'downloads.groupings.library' => '媒体库',
+			'downloads.groupings.collections' => '合集',
 			'downloads.unknownLibrary' => '未知媒体库',
 			'downloads.unknownShow' => '未知节目',
 			'downloads.unknownSeason' => '未知季',
@@ -4833,6 +5436,13 @@ extension on TranslationsZh {
 			'performanceOverlay.rotation' => '旋转',
 			'performanceOverlay.dvSource' => 'DV 来源',
 			'performanceOverlay.dvPath' => 'DV 路径',
+			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision 解码器',
+			'performanceOverlay.dvRouteDecoderP81' => 'Dolby Vision 解码器（P7→8.1）',
+			'performanceOverlay.dvRouteBaseLayer' => '基础层',
+			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 基础层',
+			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG 基础层',
+			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR 基础层',
+			'performanceOverlay.dvRouteReshaped' => 'RPU 重塑（gpu-next）',
 			'performanceOverlay.p7Conversion' => 'P7 转换',
 			'performanceOverlay.sampleRate' => '采样率',
 			'performanceOverlay.pixelFormat' => '像素格式',
@@ -4847,6 +5457,8 @@ extension on TranslationsZh {
 			'performanceOverlay.dvRpus' => 'DV RPU',
 			'performanceOverlay.dvRpuAverage' => 'DV RPU 平均',
 			'performanceOverlay.dvSampleAverage' => 'DV 采样平均',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.maxLuma' => '最大亮度',
 			'performanceOverlay.minLuma' => '最小亮度',
 			'performanceOverlay.maxCll' => 'MaxCLL',
@@ -5047,6 +5659,8 @@ extension on TranslationsZh {
 			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',
 			'services.names.mdblist' => 'MDBList',
+			'services.simklReconnect.title' => '重新连接 Simkl',
+			'services.simklReconnect.subtitle' => 'Simkl 即将停用此连接所使用的登录方式。重新连接将打开 simkl.com 以授权 Plezy — Plezy 永远不会看到你的密码。你的观看记录仍保留在 Simkl 上。',
 			'services.deviceCode.title' => ({required Object service}) => '在 ${service} 上激活 Plezy',
 			'services.deviceCode.instructions' => '扫描二维码，或访问下方地址并输入此代码：',
 			'services.deviceCode.openToActivate' => ({required Object service}) => '打开 ${service} 以激活',
@@ -5095,8 +5709,6 @@ extension on TranslationsZh {
 			'addServer.signInWithPlexCardSubtitleScoped' => '授权一个 Plex 账户。Plex Home 用户将成为 Plezy 用户资料。',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => '连接到 ${product}',
 			'addServer.connectToMediaBrowserCardSubtitle' => '输入你的服务器 URL、用户名和密码。',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => '登录你的 ${product} 服务器。将绑定到 ${name}。',
 			'addServer.borrowFromAnotherProfile' => '使用其他用户资料的连接',
 			'addServer.borrowFromAnotherProfileSubtitle' => '复用另一个用户资料的连接。受 PIN 保护的用户资料需要输入 PIN。',
