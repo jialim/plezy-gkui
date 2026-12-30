@@ -3,15 +3,15 @@
   Plezy XGIMI Lite
 </h1>
 
-A performance-focused Android TV build of [Plezy](https://github.com/edde746/plezy) for low-memory 1080p projectors. It is based on Plezy **2.22.0** and tuned first for an XGIMI projector with Android TV 12, about 1.8 GiB of usable RAM, a Mali-G52 GPU, and built-in stereo speakers.
+A performance-focused Android TV build of [Plezy](https://github.com/edde746/plezy) for low-memory 1080p projectors. It is based on Plezy **2.26.0** and tuned first for an XGIMI projector with Android TV 12, about 1.8 GiB of usable RAM, a Mali-G52 GPU, and built-in stereo speakers.
 
-This branch is intentionally separate from **Plezy GKUI**. GKUI is a compact API 19 client using native ExoPlayer; XGIMI Lite keeps the complete Plezy 2.22 interface and mpv/FFmpeg playback stack.
+This branch is intentionally separate from **Plezy GKUI**. GKUI is a compact API 19 client using native ExoPlayer; XGIMI Lite keeps the complete Plezy 2.26 interface and mpv/FFmpeg playback stack.
 
 > **Test release:** the APKs are installable, CI-verified, and signed with a permanent XGIMI Lite key, but playback still needs validation on the physical projector.
 
 ## Download
 
-Download the APKs from [Plezy XGIMI Lite 2.22.0 Test 8](https://github.com/jialim/plezy-gkui/releases/tag/xgimi-lite-v2.22.0-test8).
+Download the APKs from the newest `xgimi-lite-v…` entry on [Releases](https://github.com/jialim/plezy-gkui/releases).
 
 | APK | Use it when |
 | --- | --- |
@@ -63,7 +63,7 @@ Manual settings, explicit media-version choices, and server-selected tracks rema
 
 ### Compared with official Plezy
 
-This fork is based directly on official **2.22.0** and retains its playback engine, supported backends and upstream playback fixes. The projector changes are mostly defaults and accessibility: larger controls, stronger focus contrast, Chinese subtitle memory, start-over and an APK updater. Reduced animations, stereo output, hidden Explore and preference for an available 1080p SDR version are adjustable; 4K/HDR and surround support are not removed. The full mpv/FFmpeg stack remains, so the v7a APK is still about 91 MB. Future official releases need to be merged into this fork before their new fixes are included.
+This fork is based directly on official **2.26.0** (plus later upstream fixes) and retains its playback engine, supported backends and upstream playback fixes. The projector changes are mostly defaults and accessibility: larger controls, stronger focus contrast, Chinese subtitle memory, start-over and an APK updater. Reduced animations, stereo output, hidden Explore and preference for an available 1080p SDR version are adjustable; 4K/HDR and surround support are not removed. The full mpv/FFmpeg stack remains, so the v7a APK is still about 91 MB. Future official releases need to be merged into this fork before their new fixes are included.
 
 The projector palette keeps a black background for dark-room viewing but avoids near-black cards that disappear on a low-contrast projection surface. Amber focus is reinforced by a 4 px outline and a larger focused-state scale, so navigation does not rely on colour alone.
 
